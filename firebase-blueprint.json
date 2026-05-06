@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Information provided by potential clients via enquiry forms.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Client's full name" },
+        "mobile": { "type": "string", "description": "Client's mobile number" },
+        "service": { "type": "string", "description": "The service they are interested in" },
+        "message": { "type": "string", "description": "Optional message or query" },
+        "status": { "type": "string", "enum": ["new", "contacted", "closed"], "description": "Status of the lead" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when lead was created" }
+      },
+      "required": ["name", "mobile", "service", "createdAt"]
+    },
+    "BlogPost": {
+      "title": "Blog Post",
+      "description": "Articles for SEO and user education.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "category": { "type": "string" },
+        "author": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "image": { "type": "string" }
+      },
+      "required": ["title", "slug", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Collection of enquiries from the website."
+    },
+    "/blogPosts/{postId}": {
+      "schema": "BlogPost",
+      "description": "SEO articles."
+    }
+  }
+}
